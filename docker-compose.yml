@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres-cadastro
+    restart: always
+    environment:
+      POSTGRES_USER: ranier
+      POSTGRES_PASSWORD: ranier123
+      POSTGRES_DB: cadastro_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_data:
